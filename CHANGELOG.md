@@ -1,5 +1,8 @@
 # Changes
 
+## Unreleased
+* Removed the `pytz` dependency. `datetime.UTC` is used instead.
+
 ## 2026.6.0 (30/06/2026)
 * Add category "Planned Burn".
 * Added Python 3.13 support.
