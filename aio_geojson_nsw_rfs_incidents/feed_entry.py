@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import calendar
-from datetime import datetime
+from datetime import UTC, datetime
 import logging
 import re
 from time import strptime
 
 from aio_geojson_client.feed_entry import FeedEntry
 from geojson import Feature
-import pytz
 
 from .consts import (
     ATTR_CATEGORY,
@@ -67,7 +66,7 @@ class NswRuralFireServiceIncidentsFeedEntry(FeedEntry):
             # Parse the date. Example: 15/09/2018 9:31:00 AM
             date_struct = strptime(publication_date, "%d/%m/%Y %I:%M:%S %p")
             publication_date = datetime.fromtimestamp(
-                calendar.timegm(date_struct), tz=pytz.utc
+                calendar.timegm(date_struct), tz=UTC
             )
         return publication_date
 
